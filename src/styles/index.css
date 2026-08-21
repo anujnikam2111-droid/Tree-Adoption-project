@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-forest-primary: 27 67 50;
+    --color-leaf-secondary: 52 183 113;
+    --color-bg-warm: 251 251 249;
+    --color-text-charcoal: 22 34 28;
+  }
+
+  body {
+    background-color: #fbfbf9;
+    color: #16221c;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #16221c;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* GreenRoots Climate-tech Card & Surface Utilities */
+@layer utilities {
+  .surface-card {
+    background-color: #ffffff;
+    border: 1px solid #ebeee6;
+    box-shadow: 0 1px 3px 0 rgba(16, 24, 40, 0.04), 0 1px 2px -1px rgba(16, 24, 40, 0.02);
+    border-radius: 1rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .surface-card-hover {
+    background-color: #ffffff;
+    border: 1px solid #ebeee6;
+    box-shadow: 0 2px 6px -1px rgba(27, 67, 50, 0.05);
+    border-radius: 1rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .surface-card-hover:hover {
+    border-color: #b9dbc9;
+    box-shadow: 0 12px 24px -4px rgba(27, 67, 50, 0.08), 0 4px 6px -2px rgba(27, 67, 50, 0.03);
+    transform: translateY(-2px);
+  }
+
+  .surface-elevated {
+    background-color: #ffffff;
+    border: 1px solid #dde2d6;
+    box-shadow: 0 4px 12px -2px rgba(27, 67, 50, 0.08);
+    border-radius: 1.125rem;
+  }
+
+  .surface-panel-warm {
+    background-color: #f5f6f2;
+    border: 1px solid #ebeee6;
+    border-radius: 0.875rem;
+  }
+
+  .text-gradient-forest {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6d51 50%, #34b771 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .border-forest-subtle {
+    border-color: #ebeee6;
+  }
+}
+
+/* Custom Clean Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f6f2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5cdc0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a3ad9c;
+}
