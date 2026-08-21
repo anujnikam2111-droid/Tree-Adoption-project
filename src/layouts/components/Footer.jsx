@@ -167,8 +167,8 @@ export const Footer = () => {
             <span>•</span>
             <span className="text-forest-700">Forest Green Palette</span>
             <span>•</span>
-            <a href="#" className="hover:text-charcoal-700 transition-colors">Privacy</a>
-            <a href="#" className="hover:text-charcoal-700 transition-colors">Terms</a>
+            <Link to="/privacy" className="hover:text-charcoal-700 transition-colors">Privacy</Link>
+            <Link to="/terms" className="hover:text-charcoal-700 transition-colors">Terms</Link>
           </div>
         </div>
       </div>

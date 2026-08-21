@@ -36,7 +36,7 @@ export const Card = forwardRef(
       <div
         ref={ref}
         className={cn(
-          'rounded-2xl relative overflow-hidden transition-all duration-200',
+          'rounded-2xl relative min-w-0 overflow-hidden transition-all duration-200',
           variants[variant],
           paddings[padding],
           className

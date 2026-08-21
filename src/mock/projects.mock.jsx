@@ -35,7 +35,7 @@ export const mockProjects = [
     status: 'active',
     establishedDate: '2022-08-15',
     biomes: ['Tropical Montane Rainforest', 'Cloud Forest'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1511497584788-87676104235f?auto=format&fit=crop&w=1000&q=80',
+    coverImageUrl: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=80',
   },
   {
     id: 'proj-aravali-recline',

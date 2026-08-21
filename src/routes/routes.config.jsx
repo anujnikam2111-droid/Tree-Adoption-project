@@ -9,10 +9,17 @@ export const ROUTES = {
   MAP:               '/map',
   CERTIFICATE_VIEW:  '/certificates/:certId',
   ABOUT:             '/about',
+  PRIVACY:           '/privacy',
+  TERMS:             '/terms',
   LOGIN:             '/login',
+  REGISTER:          '/register',
+  NOTIFICATIONS:     '/notifications',
 
   // User Portal
   DASHBOARD:         '/dashboard',
+  IMPACT:            '/impact',
+  CARBON:            '/carbon',
+  CARBON_CREDITS:    '/carbon-credits',
   MY_TREES:          '/my-trees',
   MY_TREE_DETAIL:    '/my-trees/:id',
   TREE_DETAIL:       '/tree/:id',
@@ -26,9 +33,12 @@ export const ROUTES = {
 
   // Admin
   ADMIN:             '/admin',
+  ADMIN_TREES:       '/admin/trees',
   ADMIN_PROJECTS:    '/admin/projects',
   ADMIN_SPECIES:     '/admin/species',
   ADMIN_USERS:       '/admin/users',
   ADMIN_AUDIT:       '/admin/audit',
+  ADMIN_MRV:         '/admin/mrv',
+  ADMIN_CARBON:      '/admin/carbon',
   ADMIN_REPORTS:     '/admin/reports',
 };

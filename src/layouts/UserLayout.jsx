@@ -155,13 +155,14 @@ const ProfileMenu = ({ user }) => {
 
 // ─── Notification button with badge ─────────────────────────────────────────
 const NotificationButton = () => (
-  <button
+  <Link
+    to="/notifications"
     aria-label="View notifications"
     className="relative p-2 rounded-xl text-charcoal-500 hover:text-charcoal-900 hover:bg-warm-100 border border-transparent hover:border-warm-200 transition-all"
   >
     <Bell className="w-4.5 h-4.5" />
     <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-forest-500 border-2 border-white" />
-  </button>
+  </Link>
 );
 
 // ─── User Layout ──────────────────────────────────────────────────────────────
@@ -299,7 +300,7 @@ export const UserLayout = () => {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           <Outlet />
         </main>
       </div>

@@ -7,7 +7,7 @@ export const loadTreeGrowthUpdates = () => {
     const rawValue = window.localStorage.getItem(TREE_UPDATE_STORAGE_KEY);
     return rawValue ? JSON.parse(rawValue) : [];
   } catch (error) {
-    console.error('Failed to load tree growth updates from localStorage:', error);
+    window.localStorage.removeItem(TREE_UPDATE_STORAGE_KEY);
     return [];
   }
 };

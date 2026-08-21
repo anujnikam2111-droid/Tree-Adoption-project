@@ -54,16 +54,16 @@ export const Modal = ({
       {/* Dialog Window */}
       <div
         className={cn(
-          'relative w-full rounded-2xl bg-white border border-warm-200 shadow-modal p-6 sm:p-8 z-10 max-h-[90vh] overflow-y-auto transform transition-all',
+          'relative w-full min-w-0 rounded-2xl bg-white border border-warm-200 shadow-modal p-6 sm:p-8 z-10 max-h-[90vh] overflow-x-hidden overflow-y-auto transform transition-all',
           maxWidthClasses[maxWidth]
         )}
       >
         {/* Header */}
         {(title || showCloseButton) && (
-          <div className="flex items-start justify-between pb-4 mb-5 border-b border-warm-200">
-            <div>
+          <div className="flex min-w-0 items-start justify-between gap-4 pb-4 mb-5 border-b border-warm-200">
+            <div className="min-w-0">
               {title && (
-                <h2 className="text-xl font-bold text-charcoal-900 font-display tracking-tight">
+                <h2 className="break-words text-xl font-bold text-charcoal-900 font-display tracking-tight">
                   {title}
                 </h2>
               )}

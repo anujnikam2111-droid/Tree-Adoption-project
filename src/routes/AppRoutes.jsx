@@ -9,6 +9,18 @@ import { TreeDetailPage } from './pages/TreeDetailPage';
 import { MyTreesPage } from './pages/MyTreesPage';
 import { MyTreeDetailPage } from './pages/MyTreeDetailPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { ImpactPage } from './pages/ImpactPage';
+import { CarbonPage } from './pages/CarbonPage';
+import { CarbonCreditsPage } from './pages/CarbonCreditsPage';
+import { LeaderboardPage } from './pages/LeaderboardPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { AdminSectionPage } from './pages/AdminSectionPage';
+import { AdminMrvPage } from './pages/AdminMrvPage';
+import { AuthPage } from './pages/AuthPage';
+import { NotificationsPage } from './pages/NotificationsPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { AdoptPage } from './pages/AdoptPage';
+import { LegalPage } from './pages/LegalPage';
 import { AdoptionCertificatePage } from './pages/AdoptionCertificatePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { RoutePlaceholder } from './components/RoutePlaceholder';
@@ -81,23 +93,7 @@ export const AppRoutes = () => {
           }
         />
 
-        <Route
-          path={ROUTES.ADOPT}
-          element={
-            <RoutePlaceholder
-              title="Adoption & Sponsorship Flow"
-              category="Adoption Engine"
-              description="3-step adoption wizard for individuals and corporate sponsorships with digital certificates."
-              icon={Trees}
-              features={[
-                'Individual tree adoption with personalized tag',
-                'Gift a tree with custom dedication email card',
-                'Corporate bulk sponsorship batch allocator',
-                'Simulated instant checkout with digital ledger minting',
-              ]}
-            />
-          }
-        />
+        <Route path={ROUTES.ADOPT} element={<AdoptPage />} />
 
         <Route
           path={ROUTES.MAP}
@@ -135,42 +131,15 @@ export const AppRoutes = () => {
           }
         />
 
-        <Route
-          path={ROUTES.LOGIN}
-          element={
-            <RoutePlaceholder
-              title="Sign In to GreenRoots"
-              category="Authentication"
-              description="Secure login portal for adopters, corporate sponsors, foresters, auditors and platform administrators."
-              icon={LogIn}
-              features={[
-                'SSO and social login (Google, Microsoft)',
-                'Role-based portal redirection post-login',
-                'Two-factor authentication support',
-                'Corporate organization invite flow',
-              ]}
-              ctaLink="/dashboard"
-              ctaText="Go to Dashboard (Demo)"
-            />
-          }
-        />
+        <Route path={ROUTES.PRIVACY} element={<LegalPage type="privacy" />} />
+        <Route path={ROUTES.TERMS} element={<LegalPage type="terms" />} />
+
+        <Route path={ROUTES.LOGIN} element={<AuthPage mode="login" />} />
+        <Route path={ROUTES.REGISTER} element={<AuthPage mode="register" />} />
 
         <Route
           path={ROUTES.CERTIFICATE_VIEW}
-          element={
-            <RoutePlaceholder
-              title="Verifiable Digital Certificate"
-              category="Certificate Registry"
-              description="Cryptographically verifiable digital tree adoption and carbon offset certificates."
-              icon={Award}
-              features={[
-                'Unique serial number and QR code verification link',
-                'GPS coordinates and high-res species photography',
-                'Export to high-resolution printable PDF and social cards',
-                'Simulated on-chain hash integrity validation',
-              ]}
-            />
-          }
+          element={<AdoptionCertificatePage />}
         />
       </Route>
 
@@ -178,13 +147,17 @@ export const AppRoutes = () => {
       <Route element={<UserLayout />}>
         <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
 
+        <Route path={ROUTES.IMPACT} element={<ImpactPage />} />
+
+        <Route path={ROUTES.CARBON} element={<CarbonPage />} />
+
+        <Route path={ROUTES.CARBON_CREDITS} element={<CarbonCreditsPage />} />
+
         <Route path={ROUTES.MY_TREES} element={<MyTreesPage />} />
 
         <Route path="/my-trees/:id" element={<MyTreeDetailPage />} />
 
         <Route path={ROUTES.TREE_DETAIL} element={<TreeDetailPage />} />
-
-        <Route path={ROUTES.CERTIFICATE_VIEW} element={<AdoptionCertificatePage />} />
 
         <Route
           path={ROUTES.ESG_PORTFOLIO}
@@ -242,39 +215,15 @@ export const AppRoutes = () => {
 
         <Route
           path={ROUTES.LEADERBOARD}
-          element={
-            <RoutePlaceholder
-              title="Impact Leaderboard"
-              category="Community"
-              description="Gamified impact rankings celebrating top adopters, corporate sponsors, and restoration projects."
-              icon={Trophy}
-              features={[
-                'Individual adopter carbon-sequestration rankings',
-                'Corporate sponsor league tables',
-                'Monthly and all-time tree planting milestones',
-                'Project site biodiversity recovery scores',
-              ]}
-            />
-          }
+          element={<LeaderboardPage />}
         />
 
         <Route
           path={ROUTES.PROFILE}
-          element={
-            <RoutePlaceholder
-              title="My Profile"
-              category="Account"
-              description="Manage your personal details, adoption certificates, notification preferences, and connected organizations."
-              icon={User}
-              features={[
-                'Profile photo and bio management',
-                'Linked adoption certificate gallery',
-                'Organization membership and invite management',
-                'Export personal impact report PDF',
-              ]}
-            />
-          }
+          element={<ProfilePage />}
         />
+
+        <Route path={ROUTES.NOTIFICATIONS} element={<NotificationsPage />} />
 
         <Route
           path={ROUTES.SETTINGS}
@@ -317,32 +266,12 @@ export const AppRoutes = () => {
       <Route element={<AdminLayout />}>
         <Route
           path={ROUTES.ADMIN}
-          element={
-            <RoutePlaceholder
-              title="Platform Administration Console"
-              category="System Administration"
-              description="Central platform governance, user permissions, project approvals, and registry health."
-              icon={ShieldAlert}
-              features={[
-                'Platform-wide carbon and adoption metrics',
-                'Project onboarding and verification approval workflow',
-                'Species catalog and pricing management',
-                'Audit logs and system activity monitoring',
-              ]}
-            />
-          }
+          element={<AdminDashboardPage />}
         />
+        <Route path={ROUTES.ADMIN_TREES} element={<AdminSectionPage section="trees" />} />
         <Route
           path={ROUTES.ADMIN_PROJECTS}
-          element={
-            <RoutePlaceholder
-              title="Project Sites Management"
-              category="Admin Governance"
-              description="Onboard new ecological restoration sites and configure target metrics."
-              icon={FolderKanban}
-              features={['Project creation wizard', 'Polygon boundary geo-editor', 'NGO partner verification']}
-            />
-          }
+          element={<AdminSectionPage section="projects" />}
         />
         <Route
           path={ROUTES.ADMIN_SPECIES}
@@ -369,17 +298,10 @@ export const AppRoutes = () => {
           }
         />
         <Route
-          path={ROUTES.ADMIN_AUDIT}
-          element={
-            <RoutePlaceholder
-              title="MRV Ledger Audit & Integrity"
-              category="Admin Governance"
-              description="Inspect cryptographic verification hashes and platform-wide registry consistency."
-              icon={Layers}
-              features={['Cryptographic hash validation', 'Discrepancy logs', 'Registry export & sync']}
-            />
-          }
+          path={ROUTES.ADMIN_MRV}
+          element={<AdminMrvPage />}
         />
+        <Route path={ROUTES.ADMIN_CARBON} element={<AdminSectionPage section="carbon" />} />
         <Route
           path={ROUTES.ADMIN_REPORTS}
           element={

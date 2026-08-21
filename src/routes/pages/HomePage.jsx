@@ -367,7 +367,7 @@ export const HomePage = () => {
               <div className="absolute -left-4 -top-4 h-20 w-20 rounded-full bg-leaf-100/80 blur-2xl" />
               <Card variant="elevated" padding="none" className="overflow-hidden border-0 shadow-2xl">
                 <div className="grid gap-0 md:grid-cols-[1.35fr_0.65fr]">
-                  <div className="relative min-h-[320px] bg-[url('https://images.unsplash.com/photo-1511497584788-87676104235f?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center">
+                  <div className="relative min-h-[320px] bg-[url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center">
                     <div className="absolute inset-0 bg-gradient-to-tr from-forest-950/55 via-forest-900/20 to-transparent" />
                     <div className="absolute left-5 top-5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-white backdrop-blur-md">
                       Live restoration network
@@ -771,7 +771,7 @@ export const HomePage = () => {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(52,183,113,0.22),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.08),transparent_25%)]" />
             <div className="relative mx-auto max-w-3xl py-8 text-center sm:py-10 lg:py-14">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-leaf-200">Final CTA</p>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[rgb(219_236_227)] sm:text-4xl lg:text-5xl">
                 Start with a tree, then follow its story.
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-forest-100 sm:text-lg">

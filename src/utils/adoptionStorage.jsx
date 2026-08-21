@@ -7,7 +7,7 @@ export const loadPrototypeAdoptions = () => {
     const rawValue = window.localStorage.getItem(ADOPTION_STORAGE_KEY);
     return rawValue ? JSON.parse(rawValue) : [];
   } catch (error) {
-    console.error('Failed to load prototype adoptions from localStorage:', error);
+    window.localStorage.removeItem(ADOPTION_STORAGE_KEY);
     return [];
   }
 };
@@ -18,7 +18,7 @@ export const savePrototypeAdoptions = (adoptions) => {
   window.localStorage.setItem(ADOPTION_STORAGE_KEY, JSON.stringify(adoptions));
 };
 
-export const addPrototypeAdoption = (tree, species) => {
+export const addPrototypeAdoption = (tree, species, dedication = '') => {
   const existing = loadPrototypeAdoptions();
   const existingEntry = existing.find((entry) => entry.treeId === tree.id);
 
@@ -40,7 +40,7 @@ export const addPrototypeAdoption = (tree, species) => {
     location: tree.location,
     adoptionStatus: 'adopted',
     prototype: true,
-    notes: 'Prototype/demo adoption. No payment processing or real carbon credit issuance has occurred.',
+    notes: dedication.trim() || 'Prototype/demo adoption. No payment processing or real carbon credit issuance has occurred.',
   };
 
   const nextAdoptions = [...existing, adoptionRecord];

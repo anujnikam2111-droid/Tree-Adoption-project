@@ -25,7 +25,11 @@ export const PersonaSwitcher = () => {
         message: `Now viewing as ${user.role.toUpperCase()} (${user.organization || 'Individual'})`,
       });
     } catch (err) {
-      console.error(err);
+      showToast({
+        type: 'error',
+        title: 'Persona switch failed',
+        message: err.message || 'The demo persona could not be loaded.',
+      });
     }
   };
 

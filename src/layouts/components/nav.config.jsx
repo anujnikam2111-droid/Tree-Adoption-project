@@ -34,7 +34,7 @@ export const PUBLIC_NAV = [
   { label: 'Home',          path: ROUTES.HOME,      icon: Home },
   { label: 'Trees',         path: ROUTES.TREES,     icon: Compass },
   { label: 'Projects',      path: ROUTES.PROJECTS,  icon: FolderKanban },
-  { label: 'Carbon Credits', path: '/carbon-market', icon: Coins },
+  { label: 'Carbon Credits', path: ROUTES.CARBON_CREDITS, icon: Coins },
   { label: 'About',         path: '/about',         icon: Info },
 ];
 
@@ -47,8 +47,8 @@ export const PUBLIC_NAV_CTA = [
 export const USER_NAV = [
   { label: 'Dashboard',    path: '/dashboard',     icon: LayoutDashboard },
   { label: 'My Trees',     path: '/my-trees',      icon: Trees },
-  { label: 'Impact',       path: '/esg-portfolio', icon: Activity },
-  { label: 'Carbon',       path: '/carbon-market', icon: Coins },
+  { label: 'Impact',       path: ROUTES.IMPACT,     icon: Activity },
+  { label: 'Carbon',       path: ROUTES.CARBON,     icon: Coins },
   { label: 'Field Ops',    path: '/field-ops',     icon: ClipboardList },
   { label: 'GIS Map',      path: '/map',           icon: MapPin },
   { label: 'MRV Engine',   path: '/mrv-engine',    icon: BarChart3 },
@@ -59,8 +59,8 @@ export const USER_NAV = [
 export const USER_NAV_COMPACT = [
   { label: 'Dashboard',  path: '/dashboard',     icon: LayoutDashboard },
   { label: 'My Trees',   path: '/my-trees',      icon: Trees },
-  { label: 'Impact',     path: '/esg-portfolio', icon: Activity },
-  { label: 'Carbon',     path: '/carbon-market', icon: Coins },
+  { label: 'Impact',     path: ROUTES.IMPACT,     icon: Activity },
+  { label: 'Carbon',     path: ROUTES.CARBON,     icon: Coins },
   { label: 'Leaderboard', path: '/leaderboard',  icon: Trophy },
 ];
 
@@ -72,10 +72,10 @@ export const USER_ICON_ACTIONS = [
 // ─── Admin Nav ────────────────────────────────────────────────────────────────
 export const ADMIN_NAV = [
   { label: 'Dashboard',  path: '/admin',          icon: ShieldAlert   },
-  { label: 'Trees',      path: '/admin/species',  icon: Trees         },
+  { label: 'Trees',      path: ROUTES.ADMIN_TREES, icon: Trees         },
   { label: 'Projects',   path: '/admin/projects', icon: FolderKanban  },
-  { label: 'MRV Audit',  path: '/admin/audit',    icon: Layers        },
-  { label: 'Carbon',     path: '/carbon-market',  icon: Coins         },
+  { label: 'MRV Audit',  path: ROUTES.ADMIN_MRV,  icon: Layers        },
+  { label: 'Carbon',     path: ROUTES.ADMIN_CARBON, icon: Coins       },
   { label: 'Reports',    path: '/admin/reports',  icon: FileText      },
   { label: 'Users',      path: '/admin/users',    icon: Users         },
 ];
