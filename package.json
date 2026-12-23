@@ -4,12 +4,22 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "vite --config frontend/vite.config.js",
+    "build": "vite build --config frontend/vite.config.js",
+    "test": "npm --prefix backend run test:unit",
+    "test:frontend": "node frontend/tests/apiFailure.test.js && node frontend/tests/authErrors.test.js && node frontend/tests/auditFixes.test.js && node frontend/tests/telemetryOptionalOxygen.test.js && node frontend/tests/ngoDashboard.test.js && node frontend/tests/treeMonitoring.test.js",
+    "preview": "vite preview --config frontend/vite.config.js",
+    "server": "node backend/src/index.js",
+    "check:firebase": "node backend/src/scripts/check-firebase.js",
+    "server:dev": "node --watch backend/src/index.js",
+    "simulate": "node backend/src/scripts/simulate-esp32.js",
+    "backfill:latest": "node backend/src/scripts/backfill-zone-latest.js"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.104.1",
     "clsx": "^2.1.1",
+    "firebase": "^12.5.0",
+    "leaflet": "^1.9.4",
     "lucide-react": "^1.16.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

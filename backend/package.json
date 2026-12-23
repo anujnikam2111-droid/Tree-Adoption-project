@@ -1,0 +1,37 @@
+{
+  "name": "greenroots-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/scripts/seed.js",
+    "check:firebase": "node src/scripts/check-firebase.js",
+    "simulate": "node src/scripts/simulate-esp32.js",
+    "test:unit": "node src/tests/run-unit-tests.js",
+    "simulate:dev": "node src/scripts/simulate-telemetry-dev.js",
+    "load:telemetry:dev": "node src/scripts/load-telemetry-dev.js",
+    "test": "npm run test:unit",
+    "test:auth": "node src/tests/auth.test.js",
+    "test:management-schemas": "node src/tests/management.schemas.test.js",
+    "test:zone-schemas": "node src/tests/monitoringZone.schemas.test.js",
+    "test:telemetry-validation": "node src/tests/telemetry.validation.test.js",
+    "test:connectivity": "node src/tests/connectivity.test.js",
+    "test:monitoring-latest": "node src/tests/monitoring.latest.test.js",
+    "test:monitoring-history": "node src/tests/monitoring.history.test.js",
+    "test:monitoring-history-integration": "node src/tests/monitoring.history.integration.test.js",
+    "test:adoption-schemas": "node src/tests/adoption.schemas.test.js"
+    ,"test:e2e": "node src/tests/workflow.e2e.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "firebase-admin": "^13.6.0",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "zod": "^3.24.2"
+  }
+}

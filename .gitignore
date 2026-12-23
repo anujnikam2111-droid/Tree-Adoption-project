@@ -9,6 +9,13 @@ dist/
 .env.*
 !.env.example
 
+# Firebase Admin credentials
+*firebase-adminsdk*.json
+*service-account*.json
+
+# local backend data
+/backend/data/db.json
+
 # logs
 *.log
 npm-debug.log*

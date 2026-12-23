@@ -1,0 +1,146 @@
+﻿GreenRoots — Technical Requirements Document
+Production Architecture for Shared ESP32 Monitoring Zones
+Version 2.0 • Monitoring Zone Architecture • 2026
+
+1. Architecture
+Recommended architecture: React/Vite frontend → Node.js/Express API → MongoDB. ESP32 devices communicate only with the secure telemetry API. The backend validates telemetry, associates it with the device and monitoring zone, persists it, and exposes authorized latest/history endpoints.
+ESP32 → HTTPS Telemetry API → Validation → Telemetry DB → Monitoring APIs → React dashboards
+2. Recommended Stack
+Layer | Technology
+Frontend | React + Vite + TypeScript
+UI | Tailwind CSS + controlled design system
+Server state | TanStack Query
+Charts | Recharts
+Backend | Node.js + Express + TypeScript
+Database | MongoDB + Mongoose
+Validation | Zod
+Auth | Secure session or short-lived JWT + refresh strategy
+IoT V1 | HTTPS REST
+Testing | Vitest/Jest + Supertest + Playwright
+API docs | OpenAPI
+
+3. Data Model
+Collection | Key fields
+users | _id, role, organizationId, status, createdAt
+organizations | _id, type, name, verificationStatus
+trees | _id, treeCode, species, location, organizationId, monitoringZoneId, status, adoptionStatus
+monitoringZones | _id, zoneCode, name, description, centerLocation, radius, organizationId, status, deviceId, expectedIntervalSeconds
+devices | _id, deviceId, credentialHash/reference, organizationId, monitoringZoneId, status, firmwareVersion, lastSeenAt
+telemetry | _id, deviceId, monitoringZoneId, sensorTimestamp, receivedAt, oxygen, airQuality, validationStatus, payloadHash
+adoptions | _id, treeId, adopterId, status, adoptedAt
+auditLogs | _id, actorId, action, resourceType, resourceId, timestamp
+
+4. Relationships
+A MonitoringZone has many Trees. A MonitoringZone has one active ESP32 in V1. An ESP32 belongs to one MonitoringZone. Telemetry belongs to both the device and monitoring zone. Trees reference the zone through monitoringZoneId.
+Example:
+Zone Z001 → ESP32-001 → Telemetry T1,T2,T3... and Tree T001,T002,T003,T004,T005,T006
+5. API Endpoints
+Endpoint | Purpose | Access
+POST /api/v1/monitoring-zones | Create zone | NGO/Government
+GET /api/v1/monitoring-zones/:id | Zone details | Authorized
+PATCH /api/v1/monitoring-zones/:id | Update zone | NGO/Government
+POST /api/v1/monitoring-zones/:id/trees | Add trees to zone | NGO/Government
+DELETE /api/v1/monitoring-zones/:id/trees/:treeId | Remove tree from zone | NGO/Government
+POST /api/v1/devices | Register ESP32 | NGO/Government
+POST /api/v1/devices/:id/assign-zone | Assign ESP32 to zone | NGO/Government
+POST /api/v1/telemetry | Submit sensor reading | Device
+GET /api/v1/trees/:treeId/monitoring/latest | Latest shared zone reading | Adopter owner/NGO/Gov
+GET /api/v1/trees/:treeId/monitoring/history | Historical zone readings | Adopter owner/NGO/Gov
+GET /api/v1/monitoring-zones/:zoneId/monitoring/latest | Latest zone reading | Authorized
+GET /api/v1/monitoring-zones/:zoneId/monitoring/history | Historical zone readings | Authorized
+GET /api/v1/monitoring-zones/:zoneId/status | Zone/device status | Authorized
+
+6. Telemetry Contract
+Example payload:
+{"deviceId":"ESP32-001","timestamp":"2026-10-06T02:15:30Z","oxygen":{"value":20.8,"unit":"configured-unit"},"airQuality":{"value":42,"metric":"configured-metric","unit":"configured-unit"},"firmwareVersion":"1.0.0"}
+Backend resolves deviceId → monitoringZoneId.
+Do not trust a zoneId supplied by the device as the authoritative relationship.
+Store sensor timestamp and receivedAt separately.
+Store deviceId on every telemetry record.
+Validate numeric values and configured sensor ranges.
+Reject inactive/unassigned devices.
+Use payload hash/idempotency to avoid duplicate records.
+Invalid readings never replace the latest valid reading.
+7. Historical Data API
+GET /api/v1/trees/:treeId/monitoring/history?from=...&to=...&interval=...
+Resolve tree → monitoringZoneId → active/historical device association according to query policy.
+Return readings ordered by timestamp.
+Support pagination or server-side downsampling.
+Support 24h, 7d, 30d and custom ranges.
+Return timestamps in ISO-8601 UTC.
+Return deviceId with each point or in the series metadata.
+Do not fill missing periods with fake values.
+8. Device Status
+lastSeenAt is updated only after successful authenticated telemetry acceptance. Zone status is derived from the assigned device's lastSeenAt and expected reporting interval.
+State | Example rule
+Online | Last valid reading within expected interval × configurable online multiplier
+Stale | No valid reading for longer than Online threshold but within offline threshold
+Offline | No valid reading beyond configured offline threshold
+No data | Device has never successfully reported
+
+The exact thresholds must be configurable and matched to the ESP32 reporting frequency.
+9. Offline Propagation
+ESP32-001 misses its expected reporting window.
+Backend marks the device stale/offline.
+Backend resolves ESP32-001 → Zone Z001.
+All trees whose monitoringZoneId = Z001 inherit the zone monitoring status.
+Frontend displays the same status and last successful update time for every associated tree.
+When valid telemetry returns, the zone status returns to Online.
+10. Historical Integrity
+Telemetry is immutable after acceptance except for explicit administrative data-quality correction workflows.
+Changing tree membership does not modify old telemetry.
+Changing the ESP32 assigned to a zone does not overwrite the old device ID.
+Historical queries should support deviceId metadata so users can identify which station produced each reading.
+Recommended V2: maintain a zone-device assignment history collection with effectiveFrom/effectiveTo timestamps.
+11. MongoDB Indexes
+monitoringZones: organizationId, deviceId.
+trees: monitoringZoneId, organizationId, status.
+devices: unique deviceId; monitoringZoneId; organizationId.
+telemetry: {monitoringZoneId: 1, sensorTimestamp: -1}.
+telemetry: {deviceId: 1, sensorTimestamp: -1}.
+telemetry: payloadHash unique/partial strategy for idempotency where appropriate.
+12. Frontend Structure
+Recommended monitoring feature:
+src/features/monitoring/MonitoringSummary.tsx; SharedZoneBanner.tsx; ZoneStatusBadge.tsx; HistoricalChart.tsx; RangeSelector.tsx; MonitoringTable.tsx; useLatestMonitoring.ts; useMonitoringHistory.ts; monitoringService.ts
+13. Frontend Behavior
+Tree detail loads tree metadata and monitoring zone metadata.
+Monitoring summary requests latest zone data through the tree monitoring endpoint.
+Historical chart requests zone history using the selected tree's monitoringZoneId resolved server-side.
+Show Shared Zone Monitoring banner on every monitoring page.
+Use skeletons while loading, No Data when no telemetry exists, and Stale/Offline states from API.
+Never show a tree-specific sensor label such as 'Tree 12 Oxygen' when the sensor belongs to a zone.
+14. Security
+ESP32 never receives MongoDB credentials.
+Use device-specific credentials.
+Backend verifies current device assignment before accepting telemetry.
+Frontend role guards are not security boundaries; server authorization is mandatory.
+Adopter access is checked against the adoption record.
+NGO access is scoped to organization.
+Government access follows configured administrative scope.
+Use HTTPS, rate limiting, request-size limits, CORS allowlist, secure secrets, and audit logging.
+15. Testing
+Test | Expected result
+Zone with 5 trees | All 5 can access same latest zone reading if authorized
+Zone with 7 trees | All 7 show same zone reading and history
+Tree moved zone | New zone data appears; old telemetry remains unchanged
+ESP32 offline | Every tree in zone becomes stale/offline
+ESP32 returns | Every tree in zone becomes online after valid reading
+Historical range | Correct points returned for requested period
+Device identity | Every point contains original device identity
+Unauthorized adopter | Cannot read monitoring for unadopted tree
+Duplicate telemetry | Duplicate payload does not create duplicate trusted reading
+Invalid telemetry | Rejected and does not replace latest valid reading
+
+16. Deployment Flow
+Register organization.
+Create monitoring zone.
+Register ESP32.
+Assign ESP32 to zone.
+Add 5–7 nearby trees to zone.
+Configure ESP32 reporting interval.
+ESP32 sends telemetry to API.
+Backend validates and stores telemetry.
+Adopter adopts a tree.
+Adopter opens tree monitoring and sees shared zone latest/history.
+17. Critical Engineering Rule
+The monitoring zone is the unit of measurement. Trees are consumers of the zone's environmental telemetry. The application must never imply that a shared ESP32 reading is an individual-tree measurement.

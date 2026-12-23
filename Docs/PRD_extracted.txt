@@ -1,0 +1,90 @@
+﻿GreenRoots — Product Requirements Document
+Tree Adoption + Shared ESP32 Monitoring Platform
+Version 2.0 • Monitoring Zone Architecture • 2026
+
+1. Product Vision
+GreenRoots is a role-based tree adoption platform where Government and NGO users register trees, adopters adopt eligible trees, and environmental conditions are monitored through ESP32 sensor stations. A monitoring zone groups several nearby trees under one shared ESP32 monitoring station. Zone readings are visible from every associated tree, but the UI explicitly identifies them as shared zone measurements.
+2. Roles
+Role | Can do | Cannot do
+Adopter | Browse trees, adopt eligible trees, view own adopted trees, view shared-zone latest readings and historical readings | Add trees, assign devices, edit telemetry
+NGO | Add/manage its trees, create/manage monitoring zones, assign ESP32 devices, view telemetry/history | Manage unauthorized organizations
+Government | Add/manage/verify trees, manage organizations/zones/devices, view system monitoring/history | Access outside authorized administrative scope
+
+3. Core Domain
+Tree: an individual planted/adoptable tree.
+Monitoring Zone: a geographic/operational group containing one or more nearby trees.
+ESP32 Device: a physical monitoring station assigned to one monitoring zone.
+Telemetry Reading: a timestamped sensor observation produced by an ESP32 device and associated with its monitoring zone.
+Adoption: relationship between an adopter and a tree.
+Zone readings are not individual-tree measurements.
+4. Core User Journeys
+4.1 Adopter
+Browse available trees.
+Open a tree detail page and see its monitoring zone, if monitoring is available.
+Adopt the tree.
+Open My Trees and select an adopted tree.
+See the latest shared-zone oxygen/air-quality measurements.
+See a clear label such as 'Shared monitoring zone — measurements represent the surrounding zone, not this individual tree.'
+Open Historical Monitoring and select 24 hours, 7 days, 30 days, or a custom date range.
+Review charts, timestamps, sensor/device identity, and data availability.
+If the zone ESP32 is offline, see the same stale/offline state for every tree in that zone.
+4.2 NGO / Government
+Create or select a monitoring zone.
+Add multiple nearby trees to the zone.
+Register an ESP32 device.
+Assign the ESP32 to the monitoring zone.
+Configure expected reporting interval and sensor metadata.
+Monitor latest readings and historical readings.
+See device online/stale/offline status.
+Manage tree membership without rewriting historical telemetry.
+5. Functional Requirements
+ID | Area | Requirement
+PRD-ZONE-01 | Monitoring zones | A zone shall contain multiple trees and may initially contain one or more trees.
+PRD-ZONE-02 | Device assignment | One ESP32 device shall be assigned to one monitoring zone at a time.
+PRD-ZONE-03 | Tree membership | A tree can belong to one active monitoring zone at a time in V1.
+PRD-ZONE-04 | Shared readings | Every tree in a zone can display that zone's latest accepted readings.
+PRD-ZONE-05 | Historical readings | Every authorized tree/zone monitoring page can query historical telemetry.
+PRD-ZONE-06 | Measurement labeling | UI must clearly identify readings as shared zone measurements.
+PRD-ZONE-07 | Telemetry identity | Every stored reading retains sensor/device ID, zone ID, sensor timestamp, and server received timestamp.
+PRD-ZONE-08 | Offline propagation | All trees in an offline/stale zone display the same zone monitoring status.
+PRD-ZONE-09 | Historical filters | User can select 24h, 7d, 30d and custom date ranges.
+PRD-ZONE-10 | Data gaps | Charts must show gaps where no readings exist rather than inventing/interpolating data.
+PRD-ZONE-11 | Latest reading | Latest value must be the latest valid accepted telemetry for the zone/device.
+PRD-ZONE-12 | Access control | Adopter can view monitoring only for adopted trees; NGO/Government access follows organization/admin permissions.
+
+6. Monitoring Dashboard UX
+Zone status: Online / Stale / Offline / No data.
+Latest oxygen metric using the exact configured sensor unit.
+Latest air-quality metric using the exact configured metric and unit.
+Last updated timestamp.
+ESP32 device ID.
+Monitoring zone name and list/count of associated trees.
+Historical line charts with date/time axis.
+Range selector: 24h / 7d / 30d / Custom.
+Summary statistics for the selected period where valid: minimum, maximum, average, number of readings.
+Data-quality warning when readings are rejected, missing, stale, or outside configured sensor range.
+Clear disclaimer that the measurement describes the monitoring zone, not an individual tree.
+7. Example UI Copy
+Recommended card label: 'Shared Zone Monitoring'.
+Recommended helper text: 'These sensor readings represent environmental conditions around Monitoring Zone A. They are shared by the nearby trees in this zone and are not individual-tree measurements.'
+8. Historical Monitoring
+Adopter can open a historical chart from any adopted tree with monitoring enabled.
+Selecting Tree A loads the zone history, not a fabricated Tree A-specific history.
+Changing from Tree A to Tree B in the same zone shows the same underlying zone history.
+Historical data remains tied to the original device and zone even if trees are later moved to another zone.
+Historical data must not be silently reassigned to a new device.
+9. Acceptance Criteria
+An NGO creates Zone A, adds 5 trees, assigns ESP32-001, and all 5 trees show the same latest zone reading.
+Historical readings from ESP32-001 are visible from each authorized tree in Zone A.
+The monitoring page explicitly says the readings are shared zone measurements.
+Each reading shows/retains timestamp and device identity.
+When ESP32-001 stops reporting, all 5 trees change to the same stale/offline state according to the configured threshold.
+Adding Tree 6 to Zone A makes the zone monitoring available to Tree 6 without creating new telemetry records.
+Moving Tree 3 to Zone B does not rewrite historical Zone A readings.
+An adopter cannot see monitoring for a tree they have not adopted if monitoring is private.
+Missing telemetry produces 'No data' or 'Offline', never fake values.
+10. Non-Goals
+Claiming sensor readings prove the individual oxygen contribution of a specific tree.
+Installing one ESP32 per tree in V1.
+Direct ESP32-to-MongoDB communication.
+Automatic scientific calculation of oxygen production without validated methodology.

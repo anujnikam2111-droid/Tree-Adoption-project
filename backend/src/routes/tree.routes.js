@@ -1,0 +1,22 @@
+import { Router } from 'express';
+import { authenticateUser, optionalAuthenticateUser, requireRole, requireOrganizationAccess, requireMonitoringAccess } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { CreateTreeSchema, TreeListQuerySchema, UpdateTreeSchema } from '../schemas/tree.schemas.js';
+import { createTree, deleteTree, getTree, listTrees, updateTree } from '../controllers/tree.controller.js';
+import { createAdoption } from '../controllers/adoption.controller.js';
+import { CreateAdoptionSchema } from '../schemas/adoption.schemas.js';
+import { CreateGrowthUpdateSchema, UpdateGrowthUpdateSchema } from '../schemas/growthUpdate.schemas.js';
+import { createGrowthUpdate, deleteGrowthUpdate, listGrowthUpdates, updateGrowthUpdate } from '../controllers/growthUpdate.controller.js';
+
+const router = Router();
+router.get('/', optionalAuthenticateUser, validate(TreeListQuerySchema, 'query'), listTrees);
+router.get('/:treeId/growth-updates', requireMonitoringAccess, listGrowthUpdates);
+router.post('/:treeId/growth-updates', requireMonitoringAccess, validate(CreateGrowthUpdateSchema), createGrowthUpdate);
+router.patch('/:treeId/growth-updates/:updateId', requireMonitoringAccess, validate(UpdateGrowthUpdateSchema), updateGrowthUpdate);
+router.delete('/:treeId/growth-updates/:updateId', requireMonitoringAccess, deleteGrowthUpdate);
+router.get('/:id', optionalAuthenticateUser, getTree);
+router.post('/:treeId/adopt', authenticateUser, requireRole('ADOPTER'), validate(CreateAdoptionSchema), createAdoption);
+router.post('/', authenticateUser, requireRole('NGO', 'GOVERNMENT'), requireOrganizationAccess, validate(CreateTreeSchema), createTree);
+router.patch('/:id', authenticateUser, requireRole('NGO', 'GOVERNMENT'), validate(UpdateTreeSchema), updateTree);
+router.delete('/:id', authenticateUser, requireRole('NGO', 'GOVERNMENT'), deleteTree);
+export default router;
